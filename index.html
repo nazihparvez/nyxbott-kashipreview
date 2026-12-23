@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kashi Art Cafe | Fort Kochi (demo)</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Cafe and gallery on Burgher Street, Fort Kochi.">
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Anek+Latin:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--wall:#1d3b2c;--milk:#f3f4ee;--gold:#e9b44c;--ink:#17201b;--red:#9c3b25}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:400 17px/1.55 "Anek Latin",system-ui,sans-serif;background:var(--wall);color:var(--milk);transition:background .3s;min-height:100vh;display:flex;flex-direction:column}
+h1,h2,.logo{font-family:"IM Fell English",Georgia,serif;font-weight:400;line-height:1.1}
+h2{font-size:clamp(40px,8vw,72px);margin-bottom:24px}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+header,main,footer{width:100%;max-width:1100px;margin:0 auto;padding:16px 20px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.logo{font-size:24px;text-decoration:none}
+nav{display:flex;gap:4px;background:var(--milk);color:var(--ink);padding:4px;border-radius:99px}
+nav a{padding:8px 16px;border-radius:99px;text-decoration:none;font-weight:600}
+nav a[aria-current]{background:var(--ink);color:var(--milk)}
+main{flex:1}
+.view{animation:in .25s ease-out}
+@keyframes in{from{opacity:0;transform:translateY(12px)}}
+.btn{display:inline-block;border:0;border-radius:99px;background:var(--gold);color:var(--ink);font:600 17px "Anek Latin",sans-serif;padding:12px 24px;text-decoration:none;cursor:pointer;transition:transform .15s}
+.btn:active{transform:scale(.96)}
+.alt{background:none;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.hero{text-align:center}
+.door{position:relative;display:block;width:min(100%,560px);height:clamp(340px,58vh,520px);margin:0 auto;padding:0;border:12px solid var(--milk);border-bottom-width:20px;border-radius:280px 280px 4px 4px;overflow:hidden;cursor:pointer;perspective:1100px;background:radial-gradient(ellipse at 20% 100%,#4f7d45 0 30%,#0000 31%),radial-gradient(ellipse at 85% 100%,#3c6a39 0 36%,#0000 37%),#b9cdb4;color:var(--ink)}
+.door img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sign{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;background:#f3f4eecc}
+.sign b{font-family:"IM Fell English",serif;font-weight:400;font-size:clamp(88px,20vw,170px);line-height:.9}
+.sign span{font:italic 24px "IM Fell English",serif}
+.leaf{position:absolute;top:0;bottom:0;width:50%;background:repeating-linear-gradient(90deg,#0000 0 30px,#0003 30px 33px),var(--red);border:solid #6e2717;border-width:0 3px;transition:transform 1.1s cubic-bezier(.6,0,.2,1)}
+.leaf::after{content:"";position:absolute;top:58%;width:14px;height:14px;border-radius:50%;background:var(--gold)}
+.l{left:0;transform-origin:left}.l::after{right:14px}
+.r{right:0;transform-origin:right}.r::after{left:14px}
+.open .l{transform:rotateY(-100deg)}.open .r{transform:rotateY(100deg)}
+.hero p{font-size:20px;margin:20px auto;max-width:38ch}
+.hero .row{justify-content:center;margin-bottom:16px}
+.board{background:var(--milk);color:var(--ink);border-radius:24px;padding:24px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px 48px;align-items:start}
+h3{font:400 26px "IM Fell English",serif;color:var(--red);margin:16px 0 4px}
+.item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-bottom:2px dotted #17201b33}
+.item b{margin-left:auto}
+.qty button{width:40px;height:40px;border-radius:50%;border:2px solid var(--ink);background:none;color:var(--ink);font-size:20px;cursor:pointer}
+.qty span{display:inline-block;min-width:24px;text-align:center}
+#order{margin-top:24px}
+.quote{background:var(--milk);color:var(--ink);padding:24px;border-radius:8px;transform:rotate(-1deg)}
+.quote:nth-child(even){background:var(--gold);transform:rotate(1deg)}
+label{display:block;font-weight:600;margin-bottom:12px}
+input,textarea{display:block;width:100%;padding:12px;border:2px solid #17201b44;border-radius:10px;font:16px "Anek Latin",sans-serif;background:#fff;color:var(--ink)}
+iframe{width:100%;height:280px;border:0;border-radius:16px;margin:16px 0}
+footer{border-top:2px solid #fff3;font-size:15px;margin-top:40px}
+footer .row{justify-content:space-between;margin-bottom:8px}
+#toast{position:fixed;left:16px;right:16px;bottom:88px;max-width:420px;margin:auto;background:var(--ink);color:#fff;padding:12px 16px;border-radius:12px;text-align:center}
+#toast:empty{display:none}
+@media(max-width:700px){
+nav{position:fixed;z-index:5;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));justify-content:space-between;box-shadow:0 4px 20px #0006}
+nav a{padding:10px 9px;font-size:15px}
+body{padding-bottom:80px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* spring feel */
+:root{--spring:cubic-bezier(.34,1.8,.5,1)}
+.btn,.qty button,.card,.quote{transition:transform .45s var(--spring),box-shadow .25s,background .2s}
+.btn:hover{transform:translateY(-4px) scale(1.04);box-shadow:0 8px 0 #0004}
+.btn:active,.qty button:active{transform:translateY(2px) scale(.9,.86);box-shadow:none;transition-duration:.08s}
+.qty button:hover{transform:scale(1.15) rotate(8deg)}
+.quote:hover{transform:rotate(0) scale(1.04)}
+.pop{animation:pop .4s var(--spring)}
+@keyframes pop{from{transform:scale(2)}}
+@media(min-width:701px){nav{position:relative}}
+nav a{position:relative;z-index:1;transition:color .25s}
+nav a[aria-current]{background:none}
+.pill{position:absolute;top:4px;bottom:4px;left:0;width:0;border-radius:99px;background:var(--ink);transition:transform .5s var(--spring),width .5s var(--spring)}
+.view>*{animation:rise .55s var(--spring) both}
+.view>:nth-child(2){animation-delay:.07s}.view>:nth-child(3){animation-delay:.14s}.view>:nth-child(4){animation-delay:.21s}
+.view{animation:none}
+@keyframes rise{from{opacity:0;transform:translateY(32px) scale(.96)}}
+/* endless gallery wall behind every page */
+#wall{position:fixed;inset:0;z-index:-1;overflow:hidden;display:flex;flex-direction:column;justify-content:space-around;opacity:.22;pointer-events:none;transform:rotate(-4deg) scale(1.15)}
+.lane{display:flex;width:max-content;animation:drift 60s linear infinite}
+.lane:nth-child(2){animation-direction:reverse;animation-duration:80s}
+.lane:nth-child(3){animation-duration:70s}
+@keyframes drift{to{transform:translateX(-50%)}}
+.art{display:block;width:clamp(130px,20vw,220px);aspect-ratio:4/5;margin-right:40px;border:8px solid var(--milk);box-shadow:0 8px 24px #0006;background:var(--p) center/cover}
+/* centrepiece */
+.door{touch-action:pan-y;user-select:none}
+.sign{justify-content:flex-start;padding-top:56px;background:none}
+.sign b{display:flex}
+.sign b i{font-style:normal;animation:wave 2.4s ease-in-out infinite}
+@keyframes wave{50%{transform:translateY(-12px) rotate(-4deg)}}
+.ring{position:absolute;left:50%;top:60%;width:0;height:0;transform-style:preserve-3d}
+.ring .art{position:absolute;left:-55px;top:0;width:110px;margin:0;border-width:5px}
+.petal{position:absolute;top:-20px;width:14px;height:10px;border-radius:50% 0;background:var(--gold);animation:fall 7s linear infinite}
+@keyframes fall{to{transform:translate(60px,600px) rotate(540deg)}}
+/* items page */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px}
+.card{background:var(--milk);color:var(--ink);padding:10px 10px 14px;border-radius:4px;text-align:center}
+.card:hover{transform:translateY(-8px) rotate(-2deg);box-shadow:0 16px 24px #0006}
+.card .art{width:100%;margin:0 0 8px;border:0;box-shadow:none;aspect-ratio:1}
+.card .btn{padding:6px 18px;margin-top:8px}
+@media(max-width:700px){nav a{padding:10px 5px;font-size:13px}}
+.sign{position:static;display:flex;padding:0 0 12px;color:var(--milk);font-weight:400}
+.sign b{justify-content:center}
+.door{height:clamp(280px,46vh,440px)}
+.ring{top:40%}
+</style>
+</head>
+<body>
+<div id="wall" aria-hidden="true"></div>
+<header>
+<a class="logo" href="#home" data-name></a>
+<nav aria-label="Main"><a href="#home">Home</a><a href="#menu">Menu</a><a href="#items">Items</a><a href="#about">About</a><a href="#reviews">Reviews</a><a href="#visit">Visit</a><i class="pill"></i></nav>
+</header>
+
+<main>
+<section class="view hero" id="v-home">
+<h1 class="sign"><b><i>K</i><i>a</i><i>s</i><i>h</i><i>i</i></b><span>art cafe &amp; gallery</span></h1>
+<button class="door" id="door" aria-label="Art ring. Drag to spin, tap to open or close the door">
+<img src="door.jpg" alt="" onerror="this.remove()" style="opacity:.55;z-index:-1">
+<span class="ring" id="ring"></span>
+<span class="leaf l"></span><span class="leaf r"></span>
+</button>
+<p>Coffee, cake and changing art in an old Dutch house on Burgher Street, Fort Kochi.</p>
+<div class="row"><a class="btn" href="#menu">See the menu</a><a class="btn alt" href="#visit">Visit us</a></div>
+</section>
+
+<section class="view" id="v-menu" hidden>
+<h2>The menu</h2>
+<div class="board">
+<div class="cols" id="list"></div>
+</div>
+<div class="row" style="margin-top:16px"><a class="btn alt" data-link="swiggy">Order on Swiggy</a><a class="btn alt" data-link="zomato">Order on Zomato</a></div>
+</section>
+
+<section class="view" id="v-items" hidden>
+<h2>Fresh from Kashi</h2>
+<div class="grid" id="grid"></div>
+<div class="row" style="margin-top:24px"><a class="btn" data-link="swiggy">Order on Swiggy</a><a class="btn" data-link="zomato">Order on Zomato</a></div>
+</section>
+
+<section class="view" id="v-about" hidden>
+<h2>About us</h2>
+<div class="cols">
+<p style="font-size:22px">Kashi opened in 1997 and became part of Fort Kochi’s art revival. The gallery sits with the cafe in a restored Dutch house, so you can look at a painting between bites.</p>
+<div class="board"><h3>Come for</h3><p>All-day breakfast, the chocolate cake, the garden and whatever is on the walls this month.</p></div>
+</div>
+</section>
+
+<section class="view" id="v-reviews" hidden>
+<h2>Reviews</h2>
+<div class="cols" id="quotes"></div>
+<p style="margin:32px 0 12px">Visited us? Tell people how it went.</p>
+<a class="btn" data-link="review">Write a Google review</a>
+</section>
+
+<section class="view" id="v-visit" hidden>
+<h2>Visit us</h2>
+<div class="cols">
+<div><p data-address></p><p data-hours></p>
+<div class="row" style="margin-top:16px"><a class="btn" data-link="swiggy">Order on Swiggy</a><a class="btn" data-link="zomato">Order on Zomato</a></div>
+<iframe id="map" title="Map to the cafe" loading="lazy"></iframe>
+<div class="row"><a class="btn" id="call">Call us</a><a class="btn alt" id="dir" target="_blank" rel="noopener">Get directions</a><a class="btn alt" data-link="instagram">Instagram</a></div></div>
+</div>
+</section>
+
+<section class="view" id="v-privacy" hidden>
+<h2>Privacy</h2>
+<p style="max-width:60ch">This site has no forms and keeps no database of your details. The map and fonts load from Google, which may receive your IP address.</p>
+</section>
+</main>
+
+<footer>
+<div class="row"><span>Unofficial demo, sample prices and reviews</span></div>
+<div class="row"><span data-address></span><a data-link="review">Review us</a></div>
+<div class="row"><a href="#menu">Menu</a><a href="#visit">Contact</a><a href="#privacy">Privacy</a><a data-link="instagram">Instagram</a></div>
+<div class="row"><span>FSSAI Lic. No. <span id="fssai"></span></span><span>© <span id="year"></span> <span data-name></span></span><a href="https://instagram.com/nyxbott_" target="_blank" rel="noopener">Made by @nyxbott</a></div>
+</footer>
+<div id="toast" role="status"></div>
+
+<script>
+// ===== EDIT FOR EACH CLIENT =====
+const C={
+ name:"Kashi Art Cafe",
+ phone:"", // 91XXXXXXXXXX
+ address:"Burgher Street, Fort Kochi, Kerala 682001",
+ hours:"Open daily, 8:30 am to 10 pm",
+ fssai:"(add 14-digit number)",
+ swiggy:"",zomato:"",instagram:"",review:"", // full https links
+ art:[], // owner's pictures, e.g. ["art1.jpg","art2.jpg"]; painted placeholders until then
+ sheetCsv:"", // published Google Sheet CSV link
+ items:[ // category, name, price (SAMPLE), optional photo
+  ["Breakfast, all day","Eggs on toast","220"],["Breakfast, all day","French toast","240"],
+  ["Kitchen","Soup of the day","200"],["Kitchen","Garden salad","260"],["Kitchen","Grilled sandwich","280"],
+  ["Cake and coffee","Chocolate cake","230"],["Cake and coffee","Coffee","140"],["Cake and coffee","Lime soda","110"]
+ ],
+ reviews:[ // real reviews only, with permission
+  ["Sample review. Paste a real Google review here.","Customer name"],
+  ["Sample review. Ask the owner which one they love.","Customer name"]
+ ]
+};
+const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
+const el=(t,x="",c="")=>{const e=document.createElement(t);e.textContent=x;e.className=c;return e};
+const safe=u=>/^https:\/\//.test(u||"");
+let toastTimer;
+function toast(t){$("#toast").textContent=t;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$("#toast").textContent="",2500)}
+// original placeholder "paintings"
+const paint=[
+ "linear-gradient(160deg,#e9b44c 0 45%,#9c3b25 45% 70%,#17201b 70%)",
+ "radial-gradient(circle at 30% 35%,#f3f4ee 0 18%,#0000 19%),linear-gradient(#2c6e8f,#1d3b2c)",
+ "conic-gradient(from 40deg,#9c3b25,#e9b44c,#4f7d45,#9c3b25)",
+ "repeating-linear-gradient(115deg,#4f7d45 0 18px,#b9cdb4 18px 30px,#e9b44c 30px 36px)",
+ "radial-gradient(ellipse at 70% 100%,#17201b 0 40%,#0000 41%),linear-gradient(#e8896a,#e9b44c)"
+];
+function art(i,src){
+ const e=el("span","","art"),list=C.art,u=src||list[i%list.length];
+ e.style.setProperty("--p",(u?'url("'+encodeURI(u)+'"),':"")+paint[i%paint.length]);
+ return e;
+}
+function gallery(){
+ $("#wall").replaceChildren(...[0,1,2].map(r=>{
+  const lane=el("div","","lane");
+  for(let i=0;i<16;i++)lane.append(art(i%8+r*2));
+  return lane;
+ }));
+ $("#ring").replaceChildren(...Array.from({length:8},(_,i)=>{const a=art(i);a.style.transform="rotateY("+i*45+"deg) translateZ(210px)";return a}));
+ $("#grid").replaceChildren(...C.items.map(([,n,p,photo],i)=>{
+  const c=el("div","","card");
+  c.append(art(i,photo),el("strong",n),el("div","₹"+p));
+  return c;
+ }));
+}
+function render(){
+ $$("[data-name]").forEach(e=>e.textContent=C.name);
+ $$("[data-address]").forEach(e=>e.textContent=C.address);
+ $$("[data-hours]").forEach(e=>e.textContent=C.hours);
+ $("#fssai").textContent=C.fssai;
+ $$("[data-link]").forEach(a=>{
+  const u=C[a.dataset.link];
+  a.tabIndex=0;
+  if(safe(u)){a.href=u;a.target="_blank";a.rel="noopener";a.onclick=null}
+  else{a.removeAttribute("href");a.onclick=()=>toast("Demo: "+a.dataset.link+" link goes here")}
+ });
+ $("#list").replaceChildren(...[...new Set(C.items.map(i=>i[0]))].map(cat=>{
+  const box=el("div");box.append(el("h3",cat));
+  C.items.filter(i=>i[0]===cat).forEach(([,n,p])=>{
+   const row=el("div","","item");
+   row.append(el("span",n),el("b","₹"+p));box.append(row);
+  });
+  return box;
+ }));
+ $("#quotes").replaceChildren(...C.reviews.map(([t,who])=>{const f=el("figure","","quote");f.append(el("blockquote",t),el("figcaption",who));return f}));
+ $("#map").dataset.src="https://www.google.com/maps?output=embed&q="+encodeURIComponent(C.name+", "+C.address);
+ $("#dir").href="https://www.google.com/maps/dir/?api=1&destination="+encodeURIComponent(C.name+", "+C.address);
+ $("#call").onclick=()=>C.phone?location.href="tel:+"+C.phone:toast("Demo: phone number goes here");
+}
+
+// nav shows one view at a time; back button works
+function route(){
+ const id=$("#v-"+location.hash.slice(1))?location.hash.slice(1):"home";
+ $$(".view").forEach(v=>v.hidden=v.id!=="v-"+id);
+ $$("nav a").forEach(a=>a.hash==="#"+id?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
+ const m=$("#map");if(id==="visit"&&m.src!==m.dataset.src)m.src=m.dataset.src;
+ scrollTo(0,0);pill();
+}
+function pill(){const a=$("nav a[aria-current]"),p=$(".pill");p.style.width=(a?a.offsetWidth:0)+"px";p.style.transform="translateX("+(a?a.offsetLeft:0)+"px)"}
+addEventListener("resize",pill);document.fonts.ready.then(pill);
+addEventListener("hashchange",route);
+
+// Dutch door swings open on arrival, tap to close or open
+const door=$("#door"),ring=$("#ring"),calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+let angle=0,spin=0,last=null,moved=0;
+door.onpointerdown=e=>{last=e.clientX;moved=0};
+door.onpointermove=e=>{if(last===null)return;const d=e.clientX-last;last=e.clientX;moved+=Math.abs(d);spin=d*.5};
+door.onpointerup=door.onpointercancel=door.onpointerleave=()=>last=null;
+door.onclick=()=>{if(moved<8)door.classList.toggle("open");moved=0};
+(function turn(){angle+=spin+(calm?0:.25);spin*=.94;ring.style.transform="translateZ(-210px) rotateY("+angle+"deg)";requestAnimationFrame(turn)})();
+[..."123456789"].forEach((_,i)=>{const p=el("span","","petal");p.style.left=i*12+"%";p.style.animationDelay=-i*1.3+"s";door.insertBefore(p,door.querySelector(".leaf"))});
+setTimeout(()=>door.classList.add("open"),1400);
+const d=new Date();
+$("#year").textContent=d.getFullYear();
+
+// Sheet columns: text,key,value | item,category,name,price | review,quote,name
+function parse(t){
+ const rows=[[]];let c="",q=false;
+ for(let i=0;i<t.length;i++){const x=t[i];
+  if(q){if(x!=='"')c+=x;else if(t[i+1]==='"'){c+='"';i++}else q=false}
+  else if(x==='"')q=true;
+  else if(x===","){rows.at(-1).push(c);c=""}
+  else if(x==="\n"){rows.at(-1).push(c);c="";rows.push([])}
+  else if(x!=="\r")c+=x;
+ }
+ rows.at(-1).push(c);return rows.map(r=>r.map(v=>v.trim()));
+}
+render();gallery();route();
+if(C.sheetCsv)fetch(C.sheetCsv,{cache:"no-store"}).then(r=>{if(!r.ok)throw r.status;return r.text()}).then(t=>{
+ const rows=parse(t),of=k=>rows.filter(r=>r[0].toLowerCase()===k&&r[1]).map(r=>r.slice(1));
+ for(const [k,v] of of("text"))if(k in C&&typeof C[k]==="string"&&v)C[k]=k==="phone"?v.replace(/\D/g,""):v;
+ if(of("item").length)C.items=of("item");
+ if(of("review").length)C.reviews=of("review");
+ render();gallery();route();
+}).catch(e=>console.warn("Sheet not loaded",e));
+</script>
+</body>
+</html>
